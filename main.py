@@ -22,13 +22,13 @@ Elon Reeve Musk [ˈiːlɒn ˈɹiːv ˈmʌsk] (* 28. Juni 1971 in Pretoria, Süda
         input_variables=[information], template=summary_template
     )
     
-    llm = ChatOpenAI(temperature= 0, model="gpt-3.5")
+    llm = ChatOpenAI(temperature= 0, model="gpt-5")
     llm2 = ChatOllama(
-            model="gpt-oss:20b",
-            validate_model_on_init=True,
-            temperature=0.8,)
-    chain = summary_prompt_template | llm
+            model="hermes3")
+    llm3 = ChatOllama(model="gemma3:270m")
+    chain = summary_prompt_template | llm3
     response = chain.invoke(input={"information":information})
+    print(response.content)
 
 if __name__ == "__main__":
     main()
